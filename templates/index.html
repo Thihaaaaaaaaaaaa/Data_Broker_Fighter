@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exposure Check — breach &amp; data-broker exposure report</title>
+<meta name="description" content="Check your email against known data breaches, your password against exposed-password records, and find where data brokers are reselling your details. Free, independent, nothing stored.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="brand">
+      <span class="redact-tab brand-tab">XC</span>
+      <div class="brand-text">
+        <h1>Exposure Check</h1>
+        <p class="tagline">An independent breach &amp; data-broker exposure report</p>
+      </div>
+    </div>
+    <div class="case-meta">
+      <span class="case-label">FILE NO.</span>
+      <span class="case-number" id="case-number">—</span>
+      <span class="case-status">OPEN</span>
+    </div>
+  </div>
+  <div class="wrap eyebrow-row">
+    <span class="eyebrow">INDEPENDENT</span>
+    <span class="eyebrow-dot">·</span>
+    <span class="eyebrow">FREE</span>
+    <span class="eyebrow-dot">·</span>
+    <span class="eyebrow">NOTHING YOU SUBMIT IS STORED</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="intro">
+    Three exhibits, each a different way your details end up exposed: a breach index, an exposed-password
+    index, and the data-broker sites that resell your information whether or not they were ever hacked.
+    Run what's useful to you — nothing here requires the others.
+  </p>
+
+  <!-- ============================== EXHIBIT A ============================== -->
+  <section class="exhibit" id="exhibit-a" aria-labelledby="exhibit-a-title">
+    <div class="exhibit-heading">
+      <span class="redact-tab">EXHIBIT A</span>
+      <h2 id="exhibit-a-title">Email Breach Check</h2>
+    </div>
+    <p class="exhibit-copy">
+      We send your email to a public breach index and show you what comes back. The lookup happens
+      server-side so the request itself doesn't expose your email to your own browser history or network
+      logs any more than typing it here already does — and we don't log, save, or forward it anywhere.
+    </p>
+
+    <form class="check-form" id="email-form" autocomplete="off">
+      <label for="email-input">SUBJECT EMAIL</label>
+      <div class="field-row">
+        <input type="email" id="email-input" name="email" placeholder="you@example.com" required>
+        <button type="submit" id="email-submit">RUN CHECK</button>
+      </div>
+      <p class="field-error" id="email-error" role="alert" hidden></p>
+    </form>
+
+    <div class="loading-row" id="email-loading" hidden>
+      <span class="loading-dots" aria-hidden="true"></span>
+      <span>PULLING RECORDS…</span>
+    </div>
+
+    <div class="verdict" id="email-verdict" hidden>
+      <div class="stamp" id="email-stamp">
+        <span class="stamp-text" id="email-stamp-text">CLEAR</span>
+      </div>
+      <p class="verdict-detail" id="email-verdict-detail"></p>
+    </div>
+
+    <div class="evidence-list" id="email-breach-list"></div>
+  </section>
+
+  <!-- ============================== EXHIBIT B ============================== -->
+  <section class="exhibit" id="exhibit-b" aria-labelledby="exhibit-b-title">
+    <div class="exhibit-heading">
+      <span class="redact-tab">EXHIBIT B</span>
+      <h2 id="exhibit-b-title">Password Exposure Check</h2>
+    </div>
+    <p class="exhibit-copy">
+      Your password is hashed to a fingerprint <strong>inside this page</strong>, using the same
+      k-anonymity approach behind Have I Been Pwned's password checker. Only the first 10 characters of
+      that fingerprint are ever sent anywhere — the password itself never leaves your browser, not even to
+      our own server.
+    </p>
+
+    <form class="check-form" id="password-form" autocomplete="off">
+      <label for="password-input">SUBJECT PASSWORD</label>
+      <div class="field-row">
+        <input type="password" id="password-input" name="password" placeholder="never transmitted" required>
+        <button type="submit" id="password-submit">RUN CHECK</button>
+      </div>
+      <p class="field-error" id="password-error" role="alert" hidden></p>
+    </form>
+
+    <div class="loading-row" id="password-loading" hidden>
+      <span class="loading-dots" aria-hidden="true"></span>
+      <span>HASHING LOCALLY…</span>
+    </div>
+
+    <div class="verdict verdict-compact" id="password-verdict" hidden>
+      <div class="stamp stamp-small" id="password-stamp">
+        <span class="stamp-text" id="password-stamp-text">CLEAR</span>
+      </div>
+      <p class="verdict-detail" id="password-verdict-detail"></p>
+    </div>
+  </section>
+
+  <!-- ============================== EXHIBIT C ============================== -->
+  <section class="exhibit" id="exhibit-c" aria-labelledby="exhibit-c-title">
+    <div class="exhibit-heading">
+      <span class="redact-tab">EXHIBIT C</span>
+      <h2 id="exhibit-c-title">Data Broker Directory</h2>
+    </div>
+    <p class="exhibit-copy">
+      Data brokers don't need a breach to have your details — collecting and reselling them is the whole
+      business model. Two tools below: find your own listings on the highest-traffic sites, then send each
+      one an opt-out. Both open the broker's own site directly; nothing routes through us.
+    </p>
+
+    <div class="finder-box">
+      <h3>Find my listings</h3>
+      <div class="finder-fields">
+        <div class="finder-field">
+          <label for="broker-name">FULL NAME</label>
+          <input type="text" id="broker-name" placeholder="Jane Doe">
+        </div>
+        <div class="finder-field">
+          <label for="broker-location">CITY, STATE <span class="optional">(optional, narrows results)</span></label>
+          <input type="text" id="broker-location" placeholder="Austin, TX">
+        </div>
+        <button type="button" id="broker-generate">OPEN SEARCHES</button>
+      </div>
+      <p class="finder-hint">
+        Opens each site's own public search in a new tab, pre-filled with what you typed above. We don't
+        see the results — only your browser does.
+      </p>
+      <div class="finder-links" id="broker-links-output" hidden></div>
+    </div>
+
+    <div class="broker-directory" id="broker-directory"></div>
+
+    <p class="exhibit-footnote">
+      Opt-outs aren't permanent — most brokers re-scrape public records and re-list you within 3–6 months.
+      Worth repeating this every quarter. Links can move; if one 404s, search "&lt;company&gt; opt out."
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h4>How this works</h4>
+      <p>
+        Exhibits A and B call <a href="https://xposedornot.com" target="_blank" rel="noopener">XposedOrNot's</a>
+        free, open public breach API server-side, then discard the request. Exhibit C never calls a broker
+        site from our server at all — it only builds links for your own browser.
+      </p>
+    </div>
+    <div>
+      <h4>What we don't do</h4>
+      <p>
+        No accounts, no cookies beyond what your browser needs to load the page, no database, no analytics
+        tied to what you search. Nothing typed into this page is written to disk.
+      </p>
+    </div>
+    <div>
+      <h4>Source</h4>
+      <p>
+        Breach &amp; password data: XposedOrNot (independent, open-source). This site is an independent
+        project, not affiliated with XposedOrNot or any broker listed above.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sha3/0.9.3/sha3.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+/* ==========================================================================
+   Exposure Check — design tokens
+   Direction: case-file / incident-report. Paper-toned, not near-black; a
+   monospace "typed report" display face instead of a display serif; a
+   desaturated stamp-ink red as the single accent.
+   ========================================================================== */
+
+:root {
+  --paper: #ece7da;
+  --paper-dark: #ddd3ba;
+  --paper-darker: #cfc2a1;
+  --ink: #211f1a;
+  --ink-soft: #58513e;
+  --redact: #17160f;
+  --stamp-red: #a8341f;
+  --stamp-red-dark: #7c2416;
+  --stamp-green: #3e5c3a;
+  --line: #c7bb9c;
+
+  --font-display: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-body: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+
+  --radius: 3px;
+  --wrap: 880px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+a {
+  color: var(--stamp-red-dark);
+}
+
+a:hover {
+  color: var(--stamp-red);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--ink);
+}
+
+/* Visible keyboard focus everywhere, styled like a "flagged" marker */
+:focus-visible {
+  outline: 2px dashed var(--stamp-red);
+  outline-offset: 3px;
+}
+
+/* Subtle paper-grain overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Redaction-tab marker — the recurring structural device. Used for the
+   brand mark and every "EXHIBIT" label: a black bar with paper-colored
+   type punched through it, tilted slightly like a rubber stamp.
+   ========================================================================== */
+
+.redact-tab {
+  display: inline-block;
+  background: var(--redact);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  transform: rotate(-1.4deg);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header {
+  border-bottom: 3px solid var(--ink);
+  padding: 28px 0 0;
+}
+
+.header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-tab {
+  font-size: 18px;
+  padding: 8px 12px;
+}
+
+.brand-text h1 {
+  font-size: 26px;
+}
+
+.tagline {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.case-meta {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  text-align: right;
+  padding-top: 6px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.case-label {
+  letter-spacing: 0.06em;
+}
+
+.case-number {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.case-status {
+  background: var(--stamp-green);
+  color: var(--paper);
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+}
+
+.eyebrow-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  flex-wrap: wrap;
+}
+
+.eyebrow-dot {
+  opacity: 0.5;
+}
+
+/* ==========================================================================
+   Main / intro
+   ========================================================================== */
+
+main.wrap {
+  padding-top: 36px;
+  padding-bottom: 8px;
+}
+
+.intro {
+  font-size: 17px;
+  max-width: 62ch;
+  color: var(--ink-soft);
+  margin: 0 0 44px;
+}
+
+/* ==========================================================================
+   Exhibit sections
+   ========================================================================== */
+
+.exhibit {
+  padding: 36px 0 44px;
+  border-top: 1px solid var(--line);
+}
+
+.exhibit-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.exhibit-heading h2 {
+  font-size: 21px;
+}
+
+.exhibit-copy {
+  max-width: 66ch;
+  color: var(--ink-soft);
+  margin: 0 0 24px;
+  font-size: 15px;
+}
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+
+.check-form label,
+.finder-field label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.field-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  flex: 1 1 260px;
+  min-width: 0;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  color: var(--ink);
+}
+
+input::placeholder {
+  color: #9c9481;
+}
+
+button {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+  white-space: nowrap;
+}
+
+button:hover {
+  background: var(--stamp-red-dark);
+  border-color: var(--stamp-red-dark);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.field-error {
+  color: var(--stamp-red-dark);
+  font-size: 13.5px;
+  margin: 10px 2px 0;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Loading state
+   ========================================================================== */
+
+.loading-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.loading-dots {
+  width: 34px;
+  height: 8px;
+  background-image: radial-gradient(circle, var(--ink-soft) 2.5px, transparent 2.5px);
+  background-size: 10px 8px;
+  background-repeat: repeat-x;
+  animation: dots-scroll 0.9s linear infinite;
+}
+
+@keyframes dots-scroll {
+  to { background-position: 10px 0; }
+}
+
+/* ==========================================================================
+   Verdict / stamp — the signature interaction
+   ========================================================================== */
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+
+.stamp {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  padding: 10px 20px;
+  border: 4px solid var(--stamp-green);
+  color: var(--stamp-green);
+  border-radius: 4px;
+  transform: rotate(-6deg);
+  animation: stamp-down 0.42s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.stamp.stamp-small {
+  font-size: 18px;
+  padding: 6px 14px;
+  border-width: 3px;
+}
+
+.stamp.is-exposed {
+  border-color: var(--stamp-red);
+  color: var(--stamp-red);
+}
+
+@keyframes stamp-down {
+  0%   { transform: scale(3) rotate(-10deg); opacity: 0; }
+  55%  { transform: scale(0.94) rotate(-6deg); opacity: 1; }
+  78%  { transform: scale(1.04) rotate(-6deg); }
+  100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
+  }
+}
+
+.verdict-detail {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 44ch;
+}
+
+.verdict-compact {
+  margin-top: 18px;
+}
+
+/* ==========================================================================
+   Evidence list (breach cards)
+   ========================================================================== */
+
+.evidence-list {
+  margin-top: 26px;
+  display: grid;
+  gap: 14px;
+}
+
+.evidence-card {
+  background: var(--paper-dark);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--stamp-red);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.evidence-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.evidence-card-head h3 {
+  font-size: 15.5px;
+}
+
+.evidence-date {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.evidence-desc {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin: 8px 0 10px;
+}
+
+.evidence-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.evidence-tag {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  background: var(--paper-darker);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 3px 8px;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Broker finder box
+   ========================================================================== */
+
+.finder-box {
+  background: var(--paper-dark);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 22px 22px 20px;
+  margin-bottom: 30px;
+}
+
+.finder-box h3 {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+.finder-fields {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.finder-field {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.optional {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
+.finder-hint {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin: 12px 0 0;
+}
+
+.finder-links {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.finder-link-btn {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: var(--radius);
+}
+
+.finder-link-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ==========================================================================
+   Broker directory
+   ========================================================================== */
+
+.broker-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.broker-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.broker-card h4 {
+  font-size: 14.5px;
+}
+
+.broker-card p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0;
+  flex-grow: 1;
+}
+
+.broker-note {
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.broker-optout {
+  align-self: flex-start;
+  display: inline-block;
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--stamp-red-dark);
+  border-bottom: 1.5px solid var(--stamp-red-dark);
+  padding-bottom: 1px;
+}
+
+.broker-optout:hover {
+  color: var(--stamp-red);
+  border-color: var(--stamp-red);
+}
+
+.exhibit-footnote {
+  margin-top: 22px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  max-width: 66ch;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  border-top: 3px solid var(--ink);
+  margin-top: 20px;
+  padding: 34px 0 50px;
+  background: var(--paper-dark);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.footer-grid h4 {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.footer-grid p {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 700px) {
+  .brand-text h1 {
+    font-size: 21px;
+  }
+
+  .case-meta {
+    text-align: left;
+  }
+
+  .field-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .field-row button {
+    width: 100%;
+  }
+
+  .finder-fields {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .finder-fields button {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .stamp {
+    font-size: 21px;
+  }
+}
